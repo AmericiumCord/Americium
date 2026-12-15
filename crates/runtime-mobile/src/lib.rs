@@ -465,7 +465,7 @@ impl Platform for Mobile {
 
    #[cfg(target_os = "ios")]
    fn loader_update_hint(&self) -> &'static str {
-      "patch a new IPA on americiumcord.tools and install it over this one"
+      "patch a new IPA on americiumcord.github.io and install it over this one"
    }
 
    #[cfg(target_os = "android")]

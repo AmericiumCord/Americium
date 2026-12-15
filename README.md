@@ -9,7 +9,7 @@
 
 A client modification and plugin platform for Discord Phoenix.
 
-[americiumcord.tools](https://americiumcord.tools/) · [Discord](https://discord.gg/HuJbSbZctZ) · [Plugin API](crates/runtime/phoenix.d.ts) · [License](LICENSE)
+[americiumcord.github.io](https://americiumcord.github.io/) · [Discord](https://discord.gg/HuJbSbZctZ) · [Plugin API](crates/runtime/phoenix.d.ts) · [License](LICENSE)
 
 </div>
 
@@ -21,7 +21,7 @@ Phoenix is in early access, so today's installers also deal with its access gate
 
 ## Install
 
-Open [americiumcord.tools](https://americiumcord.tools/) and pick your platform. The install method differs because Phoenix is packaged differently on each one:
+Open [americiumcord.github.io](https://americiumcord.github.io/) and pick your platform. The install method differs because Phoenix is packaged differently on each one:
 
 - **Android (9+, arm64 and armv7):** the site builds a ready-to-install AmericiumCord APK in your browser, either as `com.discord` or side by side as `com.discord.phoenix`, with your catalog selections and an optional Frida gadget. To sign it with your own key instead, apply the AmericiumCord patch in [Morphe Manager](https://github.com/AmericiumCord/morphe-patches). On first launch, AmericiumCord downloads the selected plugins into app storage. Unfinished downloads retry on the next launch, and removed plugins stay removed across updates. Install custom plugins from a file in AmericiumCord settings.
 - **iOS:** the site patches a decrypted Discord IPA in your browser, either one you select or the one it fetches from a third-party mirror and checks against a known SHA-256. Sideload the result with a tool such as AltStore or Sideloadly, open Discord, switch it to the new native client, and relaunch it.
@@ -53,7 +53,7 @@ On mobile, remove the AmericiumCord app as you would any other app.
 
 ## Plugins
 
-Plugins are how AmericiumCord changes Discord. Bundled plugins are Rust compiled to WebAssembly against `americium-sdk`, and custom plugins can also be JavaScript bundles that AmericiumCord runs in QuickJS with a typed `phoenix` object. A plugin can watch or change events as Discord handles them, add UI inside Discord, keep its own settings and data, and, only with permission, talk to Discord or the web.
+Plugins are how AmericiumCord changes Discord. Bundled plugins are Rust compiled to WebAssembly against `americium-sdk`, and custom plugins can also be JavaScript bundles that AmericiumCord runs in QuickJS with a typed `phoenix` object. A growing set of bundled plugins are ports of plugins from [Equicord](https://github.com/Equicord/Equicord), rewritten for Phoenix. A plugin can watch or change events as Discord handles them, add UI inside Discord, keep its own settings and data, and, only with permission, talk to Discord or the web.
 
 Manage plugins in Settings → AmericiumCord. You can turn a plugin on or off, open its page to change settings and see what it can reach, edit its code, apply updates, or uninstall it. The catalog installs bundled plugins from [americiumcord.github.io](https://americiumcord.github.io/). You can also install a plugin from a local `.js` or `.wasm` file, or an HTTPS link to one, including a GitHub file or a gist (gists support JavaScript plugins only). TypeScript sources need to be bundled to JavaScript first.
 
