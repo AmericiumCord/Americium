@@ -2,7 +2,7 @@
 # Assembles what GitHub Pages serves at americiumcord.github.io from GitHub
 # Releases: the latest release's site.tar.gz at the root (stable) and the
 # prerelease-build release's under prerelease/, each beside its archive,
-# which AmericiumCord/site builds from.
+# which the release workflow builds from.
 #
 # Each archive's discord.json (the Discord builds that channel's release is
 # tested with) goes beside its version.json. Archives built before they held
@@ -25,7 +25,7 @@
 set -eu
 
 dist=${1:-}
-repo=${GITHUB_REPOSITORY:-AmericiumCord/americium}
+repo=${GITHUB_REPOSITORY:-AmericiumCord/Americium}
 [ -n "$dist" ] || { echo "usage: $0 <dist>" >&2; exit 1; }
 fields='[.tag_name, .draft, .prerelease, any(.assets[]; .name == "site.tar.gz")] | map(tostring) | @tsv'
 

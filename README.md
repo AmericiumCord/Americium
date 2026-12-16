@@ -25,7 +25,7 @@ Open [americiumcord.github.io](https://americiumcord.github.io/) and pick your p
 
 - **Android (9+, arm64 and armv7):** the site builds a ready-to-install AmericiumCord APK in your browser, either as `com.discord` or side by side as `com.discord.phoenix`, with your catalog selections and an optional Frida gadget. To sign it with your own key instead, Morphe Manager patches for AmericiumCord are coming soon. On first launch, AmericiumCord downloads the selected plugins into app storage. Unfinished downloads retry on the next launch, and removed plugins stay removed across updates. Install custom plugins from a file in AmericiumCord settings.
 - **iOS:** the site patches a decrypted Discord IPA in your browser, either one you select or the one it fetches from a third-party mirror and checks against a known SHA-256. Sideload the result with a tool such as AltStore or Sideloadly, open Discord, switch it to the new native client, and relaunch it.
-- **Windows 10 or newer (x86-64 and arm64):** install Discord Phoenix first from the mirror the site links, and compare its SHA-256 with the one listed there. Then download the AmericiumCord launcher from the [latest GitHub release](https://github.com/AmericiumCord/americium/releases/latest), `americium-windows-x86_64.exe` or `americium-windows-aarch64.exe` on Arm, and run it once. It installs to `%LOCALAPPDATA%\AmericiumCord` and adds AmericiumCord shortcuts to the Start Menu and Desktop, plus a **AmericiumCord (access gate only)** shortcut that starts Discord without plugins. The launcher starts Discord with the mod loaded, updates itself on every launch, and checks that what it downloads is really a AmericiumCord launcher or loader, so a captive-portal page or a half-finished download is thrown away instead of installed. Downloads use Windows' own HTTP stack, so the system proxy and certificate store apply. SmartScreen may ask about the launcher, where "More info" then "Run anyway" starts it.
+- **Windows 10 or newer (x86-64 and arm64):** install Discord Phoenix first from the mirror the site links, and compare its SHA-256 with the one listed there. Then download the AmericiumCord launcher from the [latest GitHub release](https://github.com/AmericiumCord/Americium/releases/latest), `americium-windows-x86_64.exe` or `americium-windows-aarch64.exe` on Arm, and run it once. It installs to `%LOCALAPPDATA%\AmericiumCord` and adds AmericiumCord shortcuts to the Start Menu and Desktop, plus a **AmericiumCord (access gate only)** shortcut that starts Discord without plugins. The launcher starts Discord with the mod loaded, updates itself on every launch, and checks that what it downloads is really a AmericiumCord launcher or loader, so a captive-portal page or a half-finished download is thrown away instead of installed. Downloads use Windows' own HTTP stack, so the system proxy and certificate store apply. SmartScreen may ask about the launcher, where "More info" then "Run anyway" starts it.
 - **Linux (x86-64 and arm64):** run the command below. It lists Discord Phoenix builds with the one AmericiumCord supports first, checks the download's SHA-256, installs Discord into `~/.local/opt/discord-phoenix`, and adds **AmericiumCord** and **AmericiumCord (access gate only)** to your app menu. For terminal use, the installer prints the launcher path and adds `~/.local/bin/americium` if that name is available. Unpacking needs `brotli` or `node`. Run it again to switch builds.
 
   ```sh
@@ -395,20 +395,20 @@ Use `nix run .#patcher` or `nix run .#sigscan` to run either CLI.
 - **iOS:** built on macOS with Xcode for `aarch64-apple-ios` (see [`nix/darwin-checks.nix`](nix/darwin-checks.nix)).
 - **Plugins and site assets:** `node web/tools/bundle-plugins.ts` and `nu scripts/site.nu web`.
 
-The site itself lives in [AmericiumCord/site](https://github.com/AmericiumCord/site).
+The site itself lives in [AmericiumCord/AmericiumCord.github.io](https://github.com/AmericiumCord/AmericiumCord.github.io).
 
 </details>
 
 ## Help and contributing
 
-Questions and bug reports are welcome in [Discord](https://discord.gg/HuJbSbZctZ) and [GitHub Issues](https://github.com/AmericiumCord/americium/issues). For a bug report, include your platform, the AmericiumCord version shown in Settings, the plugin involved if there is one, and what you did before it happened. Logs help, but remove tokens, message content, and anything private first.
+Questions and bug reports are welcome in [Discord](https://discord.gg/HuJbSbZctZ) and [GitHub Issues](https://github.com/AmericiumCord/Americium/issues). For a bug report, include your platform, the AmericiumCord version shown in Settings, the plugin involved if there is one, and what you did before it happened. Logs help, but remove tokens, message content, and anything private first.
 
 If you are changing code, read [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are reviewed, and [AGENTS.md](AGENTS.md) before touching code. AGENTS.md is the detailed map of the crates, build and debug workflows, signing and privacy rules, and code style. For Phoenix internals, start with the generated schema in [`docs/phoenix-356207.md`](docs/phoenix-356207.md) before decompiling anything again.
 
 ## Contributors
 
-<a href="https://github.com/AmericiumCord/americium/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AmericiumCord/americium" alt="Contributors" />
+<a href="https://github.com/AmericiumCord/Americium/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=AmericiumCord/Americium" alt="Contributors" />
 </a>
 
 <sub>Licensed under [EUPL-1.2](LICENSE). Not affiliated with Discord.</sub>

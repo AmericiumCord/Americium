@@ -3,13 +3,10 @@ name: discord
 # the release the site serves works with it: every split is signed with
 # Discord's certificate, every locator finds its target (`sigscan check`),
 # props.in keeps its indices and the host name table numbers every name the
-# runtime uses. A passing build goes into web/discord.json through a Gerrit
-# change the bot uploads; phones and the site read that file from main. Someone
-# submits it after trying the build on a phone, since these checks miss
-# behaviour changes (layouts, hooks that resolve but misbehave).
-#
-# The bot is the americium-bot Gerrit account, and its SSH key is the
-# GERRIT_SSH_KEY secret.
+# runtime uses. A passing build goes into web/discord.json through a pull
+# request the bot opens; phones and the site read that file from main once it
+# merges. Someone merges it after trying the build on a phone, since these
+# checks miss behaviour changes (layouts, hooks that resolve but misbehave).
 on:
   schedule:
     - cron: '41 */6 * * *'
@@ -76,10 +73,11 @@ jobs:
     needs: verify
     if: needs.verify.outputs.version != ''
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: discord
@@ -89,25 +87,22 @@ jobs:
           jq --slurpfile android "$RUNNER_TEMP/discord.json" '.android = $android[0]' web/discord.json > "$RUNNER_TEMP/merged.json"
           mv "$RUNNER_TEMP/merged.json" web/discord.json
       - env:
-          GERRIT_SSH_KEY: ${{ secrets.GERRIT_SSH_KEY }}
-          GERRIT_HOST_KEY: '[review-ssh.americiumcord.tools]:67 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBnsUBEEJthyF0w7/y+jomCFzeCyqOOhJCL1nKOqZtR1'
+          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
-          remote=ssh://americium-bot@review-ssh.americiumcord.tools:67/AmericiumCord/americium
-          (umask 077; printf '%s\n' "$GERRIT_SSH_KEY" > "$RUNNER_TEMP/key")
-          printf '%s\n' "$GERRIT_HOST_KEY" > "$RUNNER_TEMP/known_hosts"
-          ssh=(ssh -p 67 -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts")
-          export GIT_SSH_COMMAND="${ssh[*]}"
-          # One Change-Id per version, so the next run sees its change instead of uploading another.
-          change="I$(printf 'discord %s' "$VERSION" | sha1sum | cut -c1-40)"
-          if "${ssh[@]}" americium-bot@review-ssh.americiumcord.tools gerrit query --format=JSON "change:$change" | grep -q '"project"'; then
-            echo "change $change already exists"
+          branch="discord/$VERSION"
+          # One branch per version, so the next run sees the open pull request instead of opening another.
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "branch $branch already exists"
             exit 0
           fi
           git config user.name americium-bot
-          git config user.email americium-bot@review.americiumcord.tools
+          git config user.email americium-bot@users.noreply.github.com
+          git checkout --quiet -b "$branch"
           git commit --quiet web/discord.json \
             --message "web: offer discord $VERSION" \
-            --message "Discord $VERSION is signed by Discord, passes \`sigscan check\`, keeps the props.in indices and has every host name the runtime uses. Submit it after patching it on a phone and checking that the bundled plugins and settings work, since it offers the build to every phone and makes it the site's default." \
-            --message "Change-Id: $change"
-          git push "$remote" HEAD:refs/for/main%topic=discord
+            --message "Discord $VERSION is signed by Discord, passes \`sigscan check\`, keeps the props.in indices and has every host name the runtime uses. Merge it after patching it on a phone and checking that the bundled plugins and settings work, since it offers the build to every phone and makes it the site's default."
+          git push --quiet origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "web: offer discord $VERSION" \
+            --body "Discord $VERSION is signed by Discord, passes \`sigscan check\`, keeps the props.in indices and has every host name the runtime uses. Test it on a phone before merging."

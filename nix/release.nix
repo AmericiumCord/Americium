@@ -189,7 +189,7 @@ let
   steppingStone =
     abi: hash:
     pkgs.fetchurl {
-      url = "https://github.com/AmericiumCord/americium/releases/download/v0.5.1/libphoenix-${abi}.so";
+      url = "https://github.com/AmericiumCord/Americium/releases/download/v0.5.1/libphoenix-${abi}.so";
       inherit hash;
     };
 
@@ -233,7 +233,7 @@ let
         release: entries:
         let
           archive = pkgs.fetchurl {
-            url = "https://github.com/AmericiumCord/americium/releases/download/${release}/site.tar.gz";
+            url = "https://github.com/AmericiumCord/Americium/releases/download/${release}/site.tar.gz";
             inherit (lib.head entries) sha256;
           };
         in

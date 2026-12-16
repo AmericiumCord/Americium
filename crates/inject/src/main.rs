@@ -107,7 +107,7 @@ mod windows {
    const SITE: &str = "https://americiumcord.github.io";
    /// The released launchers. Google Safe Browsing flagged the whole site for
    /// serving them unsigned, so GitHub serves them until they are signed.
-   const RELEASES: &str = "https://github.com/AmericiumCord/americium/releases/latest/download";
+   const RELEASES: &str = "https://github.com/AmericiumCord/Americium/releases/latest/download";
    const LOADER_ASSET: &str = if cfg!(target_arch = "aarch64") {
       "phoenix-windows-aarch64.dll"
    } else {

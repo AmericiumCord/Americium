@@ -46,7 +46,7 @@ pub const SITE: &str = "https://americiumcord.github.io/";
 pub const ASSETS: &str = "https://americiumcord.github.io/";
 /// The released Windows launchers. Google Safe Browsing flagged the whole site
 /// for serving them unsigned, so GitHub serves them until they are signed.
-pub const RELEASES: &str = "https://github.com/AmericiumCord/americium/releases/latest/download/";
+pub const RELEASES: &str = "https://github.com/AmericiumCord/Americium/releases/latest/download/";
 /// The worker serves `web/discord.json` from main between site releases.
 /// Stable reads it until its archive holds a `discord.json`
 /// ([`discord_builds`]), and stable phones always do

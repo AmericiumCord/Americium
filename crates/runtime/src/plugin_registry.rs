@@ -18,10 +18,7 @@ use crate::{
    },
 };
 
-const ORIGINS: [&str; 2] = [
-   "https://plugins.americiumcord.tools",
-   "https://americiumcord.github.io/plugins",
-];
+const ORIGINS: [&str; 1] = ["https://americiumcord.github.io/plugins"];
 
 #[derive(Deserialize)]
 struct Index {

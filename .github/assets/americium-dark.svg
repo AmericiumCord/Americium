@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AmericiumCord">
-  <circle cx="74" cy="32" r="16" fill="#f2b04e"/>
-  <path d="M13 79 C 33 53, 51 53, 63 71 C 75 53, 92 51, 108 63" fill="none" stroke="#f2f2f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="AmericiumCord">
+  <circle cx="100" cy="100" r="100" fill="#2B2D31"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#DBDEE1" stroke-width="17" stroke-dasharray="250 64.4" transform="rotate(-14 100 100)"/>
+  <circle cx="100" cy="100" r="13" fill="#DBDEE1"/>
+  <circle cx="135" cy="65" r="12" fill="#38E1FF"/>
 </svg>
