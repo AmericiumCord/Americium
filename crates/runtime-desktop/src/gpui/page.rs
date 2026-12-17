@@ -27,6 +27,7 @@ use super::{
    chrome,
    general,
    gpui_px,
+   image_any,
    native_select,
    plugins,
    register_action,
@@ -106,7 +107,14 @@ fn hero(b: &Builder, all: &[PluginInfo]) -> RawDiv {
       },
       _ => names = b.push_div(names, b.text_block("AmericiumCord", &counts)),
    }
-   top = b.push_div(top, names);
+   let mut brand = b.h_row(12.0, false);
+   if let Some(path) = crate::icons::logo()
+      && let Some(mut logo) = image_any(path, 48.0, 48.0, 24.0)
+   {
+      b.push_any(&mut brand, &mut logo);
+   }
+   brand = b.push_div(brand, names);
+   top = b.push_div(top, brand);
 
    let mut actions = b.h_row(8.0, false);
    actions = b.push_button(

@@ -2882,7 +2882,8 @@ pub fn render_americium_page(
       .clone();
    ui.tab = ui.tab.or_general();
    let plugins = phoenix_runtime::plugins();
-   page::render(&b, &ui, &plugins, sret, window, app);
+   // The settings header's logo uses `img`, which needs the live App on this build.
+   with_app(app, || page::render(&b, &ui, &plugins, sret, window, app));
    true
 }
 

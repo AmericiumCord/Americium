@@ -38,8 +38,11 @@ const PREFIX: &str = "americium/icons/";
 const MAX_SVG: usize = 64 * 1024;
 const MAX_ICONS: usize = 1024;
 
+/// The AmericiumCord logo shown in its settings header.
+const LOGO_PNG: &[u8] = include_bytes!("../assets/americium-logo.png");
+
 static ORIG_LOAD: OnceLock<AssetLoadFn> = OnceLock::new();
-/// SVG source by asset path.
+/// SVG source or PNG bytes by asset path.
 type Icons = HashMap<&'static str, Box<[u8]>>;
 
 static ICONS: LazyLock<RwLock<Icons>> = LazyLock::new(|| RwLock::new(HashMap::new()));
@@ -65,6 +68,25 @@ pub fn register(svg: &str) -> Option<&'static str> {
    }
    let path = gpui::intern_str(&path);
    icons.insert(path, svg.as_bytes().into());
+   drop(icons);
+   Some(path)
+}
+
+/// Files the AmericiumCord logo PNG under a path `gpui::image_any` can draw.
+pub fn logo() -> Option<&'static str> {
+   if !ready() || LOGO_PNG.is_empty() {
+      return None;
+   }
+   let path = format!("{PREFIX}{:016x}.png", fnv1a(LOGO_PNG));
+   let mut icons = ICONS.write().unwrap_or_else(PoisonError::into_inner);
+   if let Some((&known, _)) = icons.get_key_value(path.as_str()) {
+      return Some(known);
+   }
+   if icons.len() >= MAX_ICONS {
+      return None;
+   }
+   let path = gpui::intern_str(&path);
+   icons.insert(path, LOGO_PNG.into());
    drop(icons);
    Some(path)
 }
