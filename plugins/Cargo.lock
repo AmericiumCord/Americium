@@ -24,7 +24,7 @@ dependencies = [
 
 [[package]]
 name = "americium-sdk"
-version = "0.8.4"
+version = "0.8.6"
 dependencies = [
  "americium-sdk-macros",
  "talc",
@@ -33,7 +33,7 @@ dependencies = [
 
 [[package]]
 name = "americium-sdk-macros"
-version = "0.8.4"
+version = "0.8.6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -358,6 +358,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "media-diagnostics"
+version = "0.1.0"
+dependencies = [
+ "americium-sdk",
 ]
 
 [[package]]
@@ -957,7 +964,3 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-
-[[patch.unused]]
-name = "sunhook-sys"
-version = "0.1.0"

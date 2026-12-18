@@ -1893,6 +1893,16 @@ impl Setting<'_> {
    pub fn switch(&self, on: bool) {
       self.choose(Chosen::Switch(on));
    }
+
+   /// Presses it, for a button setting.
+   ///
+   /// # Panics
+   ///
+   /// When the plugin is still running ten seconds later.
+   pub fn press(&self) {
+      phoenix_runtime::press(self.app.session.name(), self.key);
+      self.app.session.wait().expect("the plugin settles");
+   }
 }
 
 /// A button a plugin mounted.

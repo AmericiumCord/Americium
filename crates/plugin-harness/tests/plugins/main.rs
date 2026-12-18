@@ -34,6 +34,7 @@ mod google_that;
 mod hide_composer_buttons;
 mod ignore_calls;
 mod member_count;
+mod media_diagnostics;
 mod message_latency;
 mod message_tags;
 mod more_quick_reactions;
